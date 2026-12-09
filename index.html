@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nobiganj Motors - আপনার বিশ্বস্ত অটো পার্টস শপ</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+--primary-blue: #0A4D68;
+--secondary-teal: #088395;
+--accent-green: #05BFDB;
+--emerald-green: #10B981;
+--bg-light: #F3F7F9;
+--text-dark: #1E293B;
+--white: #FFFFFF;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Hind Siliguri', sans-serif;
+}
+
+body {
+background-color: var(--bg-light);
+color: var(--text-dark);
+}
+
+/* Header & Navbar (Alibaba Style) */
+header {
+background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+color: var(--white);
+padding: 15px 5%;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.top-bar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+font-size: 28px;
+font-weight: 700;
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+}
+
+.logo i {
+color: var(--emerald-green);
+}
+
+.search-box {
+flex: 1;
+max-width: 500px;
+display: flex;
+background: var(--white);
+border-radius: 25px;
+overflow: hidden;
+padding: 3px;
+}
+
+.search-box input {
+flex: 1;
+border: none;
+padding: 8px 15px;
+outline: none;
+font-size: 15px;
+}
+
+.search-box button {
+background: var(--emerald-green);
+color: var(--white);
+border: none;
+padding: 8px 20px;
+border-radius: 20px;
+cursor: pointer;
+font-weight: 600;
+}
+
+.nav-links {
+display: flex;
+gap: 15px;
+align-items: center;
+}
+
+.nav-btn {
+background: rgba(255,255,255,0.15);
+color: var(--white);
+border: 1px solid rgba(255,255,255,0.3);
+padding: 8px 15px;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 600;
+transition: 0.3s;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.nav-btn:hover {
+background: var(--emerald-green);
+border-color: var(--emerald-green);
+}
+
+/* Filter Bar */
+.filter-section {
+background: var(--white);
+padding: 15px 5%;
+display: flex;
+gap: 10px;
+overflow-x: auto;
+border-bottom: 1px solid #E2E8F0;
+align-items: center;
+}
+
+.filter-btn {
+padding: 7px 18px;
+border-radius: 20px;
+border: 1px solid var(--secondary-teal);
+background: transparent;
+color: var(--primary-blue);
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+transition: 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+background: linear-gradient(135deg, var(--secondary-teal), var(--emerald-green));
+color: var(--white);
+border-color: transparent;
+}
+
+/* Main Container */
+.container {
+padding: 25px 5%;
+max-width: 1400px;
+margin: auto;
+}
+
+/* Product Grid */
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+gap: 20px;
+}
+
+.product-card {
+background: var(--white);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+transition: transform 0.3s;
+display: flex;
+flex-direction: column;
+position: relative;
+}
+
+.product-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 20px rgba(8, 131, 149, 0.15);
+}
+
+.badge-soldout {
+position: absolute;
+top: 10px;
+right: 10px;
+background: #EF4444;
+color: white;
+padding: 4px 10px;
+border-radius: 5px;
+font-size: 12px;
+font-weight: bold;
+}
+
+.product-img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+background: #e2e8f0;
+}
+
+.product-info {
+padding: 15px;
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+.product-cat {
+font-size: 12px;
+color: var(--secondary-teal);
+font-weight: 600;
+text-transform: uppercase;
+}
+
+.product-title {
+font-size: 18px;
+font-weight: 700;
+margin: 5px 0;
+color: var(--text-dark);
+}
+
+.product-price {
+font-size: 20px;
+font-weight: 700;
+color: var(--emerald-green);
+margin-top: auto;
+}
+
+.product-qty {
+font-size: 13px;
+color: #64748B;
+margin-bottom: 12px;
+}
+
+.card-actions {
+display: flex;
+gap: 8px;
+}
+
+.btn-order {
+flex: 1;
+background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+color: white;
+border: none;
+padding: 10px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.btn-order:disabled {
+background: #94A3B8;
+cursor: not-allowed;
+}
+
+.btn-chat {
+background: var(--emerald-green);
+color: white;
+border: none;
+padding: 10px 14px;
+border-radius: 8px;
+cursor: pointer;
+}
+
+/* Shop Info Section */
+#shopInfoSection {
+display: none;
+}
+
+.shop-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 25px;
+margin-top: 20px;
+}
+
+.shop-card {
+background: var(--white);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+border-top: 4px solid var(--emerald-green);
+}
+
+.shop-card img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+}
+
+.shop-card-body {
+padding: 20px;
+}
+
+.shop-card-body h3 {
+color: var(--primary-blue);
+margin-bottom: 10px;
+}
+
+.shop-card-body p {
+margin: 6px 0;
+font-size: 15px;
+}
+
+/* Modals */
+.modal {
+display: none;
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.6);
+z-index: 2000;
+justify-content: center;
+align-items: center;
+padding: 15px;
+}
+
+.modal-content {
+background: var(--white);
+border-radius: 12px;
+width: 100%;
+max-width: 550px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 25px;
+position: relative;
+}
+
+.close-btn {
+position: absolute;
+top: 15px; right: 20px;
+font-size: 24px;
+cursor: pointer;
+color: #64748B;
+}
+
+.form-group {
+margin-bottom: 15px;
+}
+
+.form-group label {
+display: block;
+font-weight: 600;
+margin-bottom: 5px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+width: 100%;
+padding: 10px;
+border: 1px solid #CBD5E1;
+border-radius: 8px;
+font-size: 15px;
+}
+
+/* Agreement Box */
+.agreement-box {
+background: #FEF2F2;
+border: 1px solid #FCA5A5;
+padding: 15px;
+border-radius: 8px;
+margin: 15px 0;
+font-size: 14px;
+font-weight: 700;
+color: #7F1D1D;
+}
+
+.agreement-box ol {
+padding-left: 20px;
+margin-top: 8px;
+}
+
+.agreement-box li {
+margin-bottom: 8px;
+}
+
+.checkbox-label {
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+color: var(--primary-blue);
+cursor: pointer;
+margin-bottom: 15px;
+font-size: 16px;
+}
+
+.checkbox-label input {
+width: 20px;
+height: 20px;
+accent-color: var(--emerald-green);
+}
+
+/* Chat Box */
+.chat-messages {
+height: 250px;
+overflow-y: auto;
+border: 1px solid #E2E8F0;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+background: #F8FAFC;
+}
+
+.msg {
+padding: 8px 12px;
+border-radius: 8px;
+margin-bottom: 8px;
+max-width: 80%;
+font-size: 14px;
+}
+
+.msg.customer {
+background: var(--primary-blue);
+color: white;
+margin-left: auto;
+}
+
+.msg.admin {
+background: var(--emerald-green);
+color: white;
+}
+
+/* Admin Dashboard */
+#adminPanel {
+display: none;
+background: var(--white);
+padding: 20px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.admin-tabs {
+display: flex;
+gap: 10px;
+margin-bottom: 20px;
+border-bottom: 2px solid #E2E8F0;
+padding-bottom: 10px;
+flex-wrap: wrap;
+}
+
+.tab-btn {
+padding: 8px 16px;
+border: none;
+background: #E2E8F0;
+border-radius: 6px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.tab-btn.active {
+background: var(--primary-blue);
+color: white;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 15px;
+}
+
+th, td {
+border: 1px solid #E2E8F0;
+padding: 10px;
+text-align: left;
+font-size: 14px;
+}
+
+th {
+background: var(--primary-blue);
+color: white;
+}
+
+.btn-sm {
+padding: 5px 10px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+color: white;
+font-size: 12px;
+margin: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+<div class="top-bar">
+<div class="logo" onclick="showSection('home')">
+<i class="fas fa-cogs"></i> Nobiganj Motors
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="পার্টস খুঁজুন (যেমন: ব্রেক প্যাড, ইঞ্জিন অয়েল...)" onkeyup="filterProducts()">
+<button onclick="filterProducts()"><i class="fas fa-search"></i> খুঁজুন</button>
+</div>
+
+<div class="nav-links">
+<button class="nav-btn" onclick="showSection('home')"><i class="fas fa-home"></i> হোম</button>
+<button class="nav-btn" onclick="showSection('shops')"><i class="fas fa-store"></i> Information About Shop</button>
+<button class="nav-btn" onclick="openChatModal('General Support')"><i class="fas fa-comments"></i> লাইভ চ্যাট</button>
+<button class="nav-btn" id="adminLoginBtn" onclick="handleAdminAuth()"><i class="fas fa-user-shield"></i> Admin Login</button>
+</div>
+</div>
+</header>
+
+<!-- Category Filter Bar -->
+<div class="filter-section" id="filterBar">
+<strong><i class="fas fa-filter"></i> Filter:</strong>
+<button class="filter-btn active" onclick="setCategory('All', this)">সব পার্টস (All)</button>
+<button class="filter-btn" onclick="setCategory('Bike Parts', this)">বাইক পার্টস (Bike)</button>
+<button class="filter-btn" onclick="setCategory('Car Parts', this)">গাড়ির পার্টস (Car)</button>
+<button class="filter-btn" onclick="setCategory('Engine Oil', this)">ইঞ্জিন অয়েল (Lubricants)</button>
+<button class="filter-btn" onclick="setCategory('Accessories', this)">এক্সেসরিজ (Accessories)</button>
+</div>
+
+<div class="container">
+<!-- Home / Products Section -->
+<div id="homeSection">
+<div class="product-grid" id="productGrid">
+<!-- Products will load dynamically from Firebase -->
+<p>লোড হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।</p>
+</div>
+</div>
+
+<!-- Information About Shop (3 Shops) -->
+<div id="shopInfoSection">
+<h2 style="color: var(--primary-blue); border-bottom: 2px solid var(--emerald-green); padding-bottom: 10px;">
+<i class="fas fa-store-alt"></i> আমাদের ৩টি শোরুমের তথ্য (Information About Shop)
+</h2>
+<div class="shop-grid">
+<!-- Shop 1 -->
+<div class="shop-card">
+<img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" alt="Nobiganj Motors Main Branch">
+<div class="shop-card-body">
+<h3>১. নবীগঞ্জ মোটরস (মেইন ব্রাঞ্চ)</h3>
+<p><i class="fas fa-map-marker-alt" style="color:red;"></i> <strong>ঠিকানা:</strong> শেরপুর রোড, নবীগঞ্জ বাজার, হবিগঞ্জ, সিলেট।</p>
+<p><i class="fas fa-phone-alt" style="color:green;"></i> <strong>যোগাযোগ:</strong> +880 1700-000001</p>
+<p><i class="fas fa-clock" style="color:blue;"></i> <strong>সময়:</strong> সকাল ৯টা - রাত ৯টা</p>
+</div>
+</div>
+<!-- Shop 2 -->
+<div class="shop-card">
+<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80" alt="Nobiganj Motors Branch 2">
+<div class="shop-card-body">
+<h3>২. নবীগঞ্জ মোটরস (বাইক জোন)</h3>
+<p><i class="fas fa-map-marker-alt" style="color:red;"></i> <strong>ঠিকানা:</strong> ওসমানী রোড, নবীগঞ্জ, হবিগঞ্জ।</p>
+<p><i class="fas fa-phone-alt" style="color:green;"></i> <strong>যোগাযোগ:</strong> +880 1700-000002</p>
+<p><i class="fas fa-clock" style="color:blue;"></i> <strong>সময়:</strong> সকাল ৯টা - রাত ৯টা</p>
+</div>
+</div>
+<!-- Shop 3 -->
+<div class="shop-card">
+<img src="https://images.unsplash.com/photo-1503376713215-611423179469?auto=format&fit=crop&w=600&q=80" alt="Nobiganj Motors Branch 3">
+<div class="shop-card-body">
+<h3>৩. নবীগঞ্জ মোটরস (সিলেট শাখা)</h3>
+<p><i class="fas fa-map-marker-alt" style="color:red;"></i> <strong>ঠিকানা:</strong> মেজরটিলা, সিলেট সদর, সিলেট।</p>
+<p><i class="fas fa-phone-alt" style="color:green;"></i> <strong>যোগাযোগ:</strong> +880 1700-000003</p>
+<p><i class="fas fa-clock" style="color:blue;"></i> <strong>সময়:</strong> সকাল ১০টা - রাত ৯টা</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Admin Dashboard Panel -->
+<div id="adminPanel">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+<h2 style="color: var(--primary-blue);"><i class="fas fa-user-cog"></i> এডমিন কন্ট্রোল প্যানেল</h2>
+<button class="btn-sm" style="background:#EF4444; padding:8px 15px;" onclick="logoutAdmin()">লগআউট</button>
+</div>
+
+<div class="admin-tabs">
+<button class="tab-btn active" onclick="switchAdminTab('ordersTab')">অর্ডার লিস্ট</button>
+<button class="tab-btn" onclick="switchAdminTab('productsTab')">প্রোডাক্ট ম্যানেজমেন্ট</button>
+<button class="tab-btn" onclick="switchAdminTab('chatsTab')">কাস্টমার চ্যাট</button>
+<button class="tab-btn" id="superAdminTabBtn" style="display:none;" onclick="switchAdminTab('adminsTab')">এডমিন ম্যানেজ (Super Admin)</button>
+</div>
+
+<!-- Tab 1: Orders -->
+<div id="ordersTab">
+<h3>সকল কাস্টমার অর্ডার</h3>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>তারিখ</th>
+<th>কাস্টমারের নাম ও নম্বর</th>
+<th>ঠিকানা</th>
+<th>প্রোডাক্ট ও পরিমাণ</th>
+<th>মোট টাকা</th>
+<th>অ্যাকশন</th>
+</tr>
+</thead>
+<tbody id="adminOrdersTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- Tab 2: Manage Products -->
+<div id="productsTab" style="display:none;">
+<h3>নতুন প্রোডাক্ট যোগ করুন</h3>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:20px; background:#F8FAFC; padding:15px; border-radius:8px;">
+<input type="text" id="pName" placeholder="পার্টসের নাম">
+<select id="pCat">
+<option value="Bike Parts">Bike Parts</option>
+<option value="Car Parts">Car Parts</option>
+<option value="Engine Oil">Engine Oil</option>
+<option value="Accessories">Accessories</option>
+</select>
+<input type="number" id="pPrice" placeholder="দাম (BDT)">
+<input type="number" id="pQty" placeholder="স্টক পরিমাণ (Quantity)">
+<input type="text" id="pImg" placeholder="ছবির লিংক (Image URL)">
+<button onclick="addProduct()" style="background:var(--emerald-green); color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">+ প্রোডাক্ট যোগ করুন</button>
+</div>
+
+<h3>বর্তমান প্রোডাক্ট তালিকা</h3>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>নাম</th>
+<th>ক্যাটাগরি</th>
+<th>দাম (BDT)</th>
+<th>স্টক (Quantity)</th>
+<th>স্ট্যাটাস</th>
+<th>অ্যাকশন</th>
+</tr>
+</thead>
+<tbody id="adminProductsTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- Tab 3: Customer Chats -->
+<div id="chatsTab" style="display:none;">
+<h3>কাস্টমার লাইভ মেসেজ</h3>
+<div class="chat-messages" id="adminChatBox"></div>
+<div style="display:flex; gap:10px;">
+<input type="text" id="adminReplyInput" placeholder="কাস্টমারকে উত্তর লিখুন..." style="flex:1; padding:10px; border:1px solid #ccc; border-radius:8px;">
+<button onclick="sendChatMessage('admin')" style="background:var(--primary-blue); color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">পাঠান</button>
+</div>
+</div>
+
+<!-- Tab 4: Super Admin Only -->
+<div id="adminsTab" style="display:none;">
+<h3>নতুন এডমিন যোগ বা ডিলিট করুন (শুধুমাত্র Super Admin)</h3>
+<div style="display:flex; gap:10px; margin-bottom:15px;">
+<input type="email" id="newAdminEmail" placeholder="নতুন এডমিনের Gmail লিখুন" style="flex:1; padding:10px; border:1px solid #ccc; border-radius:8px;">
+<button onclick="addNewAdmin()" style="background:var(--emerald-green); color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">এডমিন যোগ করুন</button>
+</div>
+<table>
+<thead>
+<tr>
+<th>এডমিন Gmail</th>
+<th>অ্যাকশন</th>
+</tr>
+</thead>
+<tbody id="adminListTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- Order Modal -->
+<div class="modal" id="orderModal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeModal('orderModal')">×</span>
+<h2 style="color: var(--primary-blue); margin-bottom:10px;">অর্ডার কনফার্ম করুন</h2>
+<p id="orderProductTitle" style="font-weight:bold; color:var(--secondary-teal); margin-bottom:15px;"></p>
+
+<div class="form-group">
+<label>আপনার নাম *</label>
+<input type="text" id="custName" placeholder="পূর্ণ নাম লিখুন" required>
+</div>
+<div class="form-group">
+<label>মোবাইল নম্বর (বাংলাদেশ) *</label>
+<input type="tel" id="custPhone" placeholder="017XXXXXXXX" required>
+</div>
+<div class="form-group">
+<label>পরিমাণ (Quantity) *</label>
+<input type="number" id="orderQty" value="1" min="1">
+</div>
+<div class="form-group">
+<label>সম্পূর্ণ ঠিকানা (জেলা, থানা, এলাকা) *</label>
+<textarea id="custAddress" rows="2" placeholder="যেমন: নবীগঞ্জ বাজার, হবিগঞ্জ" required></textarea>
+</div>
+
+<!-- Mandatory Bold Agreement Note -->
+<div class="agreement-box">
+<strong>⚠️ বিঃদ্রঃ অর্ডার করার পূর্বে নিচের শর্তাবলী ভালোভাবে পড়ে নিন:</strong>
+<ol>
+<li>অর্ডার করার আগে পার্টসটি আপনার গাড়ি, বাইক বা ডিভাইসের সাথে মিলবে কি না (Compatibility), তা নিশ্চিত করার দায়িত্ব ক্রেতার।</li>
+<li>সকল পণ্যের মূল্য বাংলাদেশি টাকায় (BDT) নির্ধারিত ৷</li>
+<li>ডেলিভারি ম্যানের সামনে পার্সেলটি খুলে দেখে নেওয়ার অনুরোধ করা হচ্ছে। প্যাকেট ছেঁড়া বা ভাঙা থাকলে সাথে সাথে ডেলিভারি না নিয়ে ফেরত দিতে হবে।</li>
+<li>শুধুমাত্র যদি ভুল পার্টস পাঠানো হয় বা ডেলিভারির সময় পার্টসটি ভাঙা/নষ্ট অবস্থায় পাওয়া যায়, তবে ডেলিভারি পাওয়ার ২৪ থেকে ৪৮ ঘণ্টার মধ্যে প্রমাণসহ (আনবক্সিং ভিডিও থাকলে ভালো) জানাতে হবে।</li>
+<li>ভুল ফিটিং বা অদক্ষ মেকানিক দ্বারা ইনস্টল করার কারণে পার্টস নষ্ট হলে ওয়ারেন্টি বাতিল বলে গণ্য হবে।</li>
+</ol>
+</div>
+
+<label class="checkbox-label">
+<input type="checkbox" id="agreeCheck"> ✅ আমি উপরের সকল শর্তাবলী পড়েছি এবং সম্মত আছি।
+</label>
+
+<div style="display:flex; gap:10px;">
+<button onclick="submitOrder()" style="flex:1; background:var(--emerald-green); color:white; border:none; padding:12px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">অর্ডার নিশ্চিত করুন</button>
+<button onclick="closeModal('orderModal'); openChatModal(selectedProduct.name)" style="background:var(--primary-blue); color:white; border:none; padding:12px; border-radius:8px; cursor:pointer;"><i class="fas fa-comments"></i> এডমিনের সাথে চ্যাট</button>
+</div>
+</div>
+</div>
+
+<!-- Customer Live Chat Modal -->
+<div class="modal" id="chatModal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeModal('chatModal')">×</span>
+<h3 style="color: var(--primary-blue); margin-bottom:10px;"><i class="fas fa-headset"></i> এডমিনের সাথে সরাসরি কথা বলুন</h3>
+<p id="chatTopic" style="font-size:13px; color:gray; margin-bottom:10px;"></p>
+<div class="chat-messages" id="customerChatBox"></div>
+<div style="display:flex; gap:8px;">
+<input type="text" id="custChatName" placeholder="আপনার নাম" style="width:30%; padding:8px; border:1px solid #ccc; border-radius:6px;">
+<input type="text" id="custChatInput" placeholder="আপনার প্রশ্ন লিখুন..." style="flex:1; padding:8px; border:1px solid #ccc; border-radius:6px;">
+<button onclick="sendChatMessage('customer')" style="background:var(--emerald-green); color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer;">পাঠান</button>
+</div>
+</div>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// ==========================================
+// ১. এখানে আপনার FIREBASE CONFIG বসান
+// ==========================================
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT_ID.appspot.com",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID"
+};
+
+// ==========================================
+// ২. এখানে আপনার নিজের SUPER ADMIN GMAIL দিন
+// ==========================================
+const SUPER_ADMIN_EMAIL = "your_email@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let allProducts = [];
+let currentCategory = 'All';
+window.selectedProduct = null;
+let currentChatSubject = "General";
+
+// Load Products Real-time
+onSnapshot(collection(db, "products"), (snapshot) => {
+allProducts = [];
+snapshot.forEach((doc) => {
+allProducts.push({ id: doc.id, ...doc.data() });
+});
+renderProducts();
+renderAdminProducts();
+});
+
+// Render Products on Home Page
+window.renderProducts = function() {
+const grid = document.getElementById('productGrid');
+const search = document.getElementById('searchInput').value.toLowerCase();
+grid.innerHTML = '';
+
+const filtered = allProducts.filter(p => {
+const matchCat = currentCategory === 'All' || p.category === currentCategory;
+const matchSearch = p.name.toLowerCase().includes(search);
+return matchCat && matchSearch;
+});
+
+if (filtered.length === 0) {
+grid.innerHTML = '<p>কোনো পার্টস পাওয়া যায়নি। এডমিন প্যানেল থেকে প্রোডাক্ট যোগ করুন।</p>';
+return;
+}
+
+filtered.forEach(p => {
+const isSoldOut = p.soldOut || p.quantity <= 0;
+grid.innerHTML += &lt;div class="product-card"&gt; ${isSoldOut ? '<span class="badge-soldout">SOLD OUT</span>' : ''}
+<img src="${p.image || 'https://via.placeholder.com/300x200?text=Nobiganj+Motors'}" class="product-img" alt="${p.name}">
+<div class="product-info">
+<span class="product-cat">${p.category}&lt;/span&gt; &lt;h3 class="product-title"&gt;${p.name}</h3>
+<p class="product-price">৳ ${p.price} BDT&lt;/p&gt; &lt;p class="product-qty"&gt;স্টক আছে: ${isSoldOut ? '০ টি (স্টক শেষ)' : p.quantity + ' টি'}</p>
+<div class="card-actions">
+<button class="btn-order" ${isSoldOut ? 'disabled' : ''} onclick="openOrderModal('${p.id}')">
+${isSoldOut ? 'স্টক শেষ' : 'অর্ডার করুন'} &lt;/button&gt; &lt;button class="btn-chat" title="এডমিনের সাথে চ্যাট" onclick="openChatModal('${p.name}')">
+<i class="fas fa-comment-dots"></i>
+</button>
+</div>
+</div>
+</div>
+`;
+});
+};
+
+window.setCategory = function(cat, btn) {
+currentCategory = cat;
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+showSection('home');
+renderProducts();
+};
+
+window.filterProducts = function() {
+renderProducts();
+};
+
+// Navigation Sections
+window.showSection = function(sec) {
+document.getElementById('homeSection').style.display = sec === 'home' ? 'block' : 'none';
+document.getElementById('filterBar').style.display = sec === 'home' ? 'flex' : 'none';
+document.getElementById('shopInfoSection').style.display = sec === 'shops' ? 'block' : 'none';
+document.getElementById('adminPanel').style.display = sec === 'admin' ? 'block' : 'none';
+};
+
+// Order System
+window.openOrderModal = function(prodId) {
+window.selectedProduct = allProducts.find(p => p.id === prodId);
+document.getElementById('orderProductTitle').innerText = পার্টস:${selectedProduct.name} (দাম: ৳${selectedProduct.price});
+document.getElementById('orderQty').max = selectedProduct.quantity;
+document.getElementById('orderQty').value = 1;
+document.getElementById('agreeCheck').checked = false;
+document.getElementById('orderModal').style.display = 'flex';
+};
+
+window.closeModal = function(id) {
+document.getElementById(id).style.display = 'none';
+};
+
+window.submitOrder = async function() {
+const name = document.getElementById('custName').value.trim();
+const phone = document.getElementById('custPhone').value.trim();
+const address = document.getElementById('custAddress').value.trim();
+const qty = parseInt(document.getElementById('orderQty').value);
+const agreed = document.getElementById('agreeCheck').checked;
+
+if (!name || !phone || !address) {
+alert("অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!");
+return;
+}
+if (!agreed) {
+alert("অর্ডার করতে হলে অবশ্যই নিচের শর্তাবলী পড়ে ✅ বক্সে টিক দিতে হবে!");
+return;
+}
+if (qty > selectedProduct.quantity) {
+alert("দুঃখিত, স্টকে এতগুলো পণ্য নেই!");
+return;
+}
+
+try {
+await addDoc(collection(db, "orders"), {
+customerName: name,
+phone: phone,
+address: address,
+productName: selectedProduct.name,
+productId: selectedProduct.id,
+quantity: qty,
+totalPrice: selectedProduct.price * qty,
+date: new Date().toLocaleString('bn-BD')
+});
+
+// Reduce Stock Quantity
+const newQty = selectedProduct.quantity - qty;
+await updateDoc(doc(db, "products", selectedProduct.id), {
+quantity: newQty,
+soldOut: newQty <= 0
+});
+
+alert("ধন্যবাদ! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। শীঘ্রই আমাদের প্রতিনিধি যোগাযোগ করবেন।");
+closeModal('orderModal');
+} catch (e) {
+alert("অর্ডার করতে সমস্যা হয়েছে: " + e.message);
+}
+};
+
+// Live Chat System
+window.openChatModal = function(topic) {
+currentChatSubject = topic;
+document.getElementById('chatTopic').innerText = "বিষয়: " + topic;
+document.getElementById('chatModal').style.display = 'flex';
+};
+
+window.sendChatMessage = async function(senderType) {
+if (senderType === 'customer') {
+const name = document.getElementById('custChatName').value.trim() || "Customer";
+const text = document.getElementById('custChatInput').value.trim();
+if (!text) return;
+await addDoc(collection(db, "chats"), {
+sender: 'customer',
+name: name,
+topic: currentChatSubject,
+text: text,
+timestamp: Date.now()
+});
+document.getElementById('custChatInput').value = '';
+} else {
+const text = document.getElementById('adminReplyInput').value.trim();
+if (!text) return;
+await addDoc(collection(db, "chats"), {
+sender: 'admin',
+name: 'Nobiganj Motors Admin',
+text: text,
+timestamp: Date.now()
+});
+document.getElementById('adminReplyInput').value = '';
+}
+};
+
+// Load Chats Real-time
+const qChats = query(collection(db, "chats"), orderBy("timestamp", "asc"));
+onSnapshot(qChats, (snapshot) => {
+const custBox = document.getElementById('customerChatBox');
+const adminBox = document.getElementById('adminChatBox');
+custBox.innerHTML = '';
+adminBox.innerHTML = '';
+
+snapshot.forEach((doc) => {
+const m = doc.data();
+const msgHTML = &lt;div class="msg${m.sender}">
+<small style="display:block; font-size:11px; opacity:0.8;">{m.topic ? '('+m.topic+')' : ''}</small>
+${m.text} &lt;/div&gt;;
+custBox.innerHTML += msgHTML;
+adminBox.innerHTML += msgHTML;
+});
+custBox.scrollTop = custBox.scrollHeight;
+adminBox.scrollTop = adminBox.scrollHeight;
+});
+
+// Admin Authentication & Role Verification
+window.handleAdminAuth = async function() {
+const user = auth.currentUser;
+if (user) {
+checkAdminAccess(user);
+} else {
+try {
+const result = await signInWithPopup(auth, provider);
+checkAdminAccess(result.user);
+} catch (error) {
+alert("লগইন ব্যর্থ হয়েছে: " + error.message);
+}
+}
+};
+
+async function checkAdminAccess(user) {
+const email = user.email.toLowerCase();
+if (email === SUPER_ADMIN_EMAIL.toLowerCase()) {
+openAdminDashboard(true);
+return;
+}
+const adminDoc = await getDoc(doc(db, "admins", email));
+if (adminDoc.exists()) {
+openAdminDashboard(false);
+} else {
+alert("দুঃখিত! আপনার এই Gmail টি এডমিন হিসেবে অনুমোদিত নয়।");
+await signOut(auth);
+}
+}
+
+function openAdminDashboard(isSuper) {
+showSection('admin');
+document.getElementById('adminLoginBtn').innerHTML = '<i class="fas fa-user-check"></i> Admin Panel';
+if (isSuper) {
+document.getElementById('superAdminTabBtn').style.display = 'inline-block';
+loadAdminsList();
+}
+loadOrders();
+}
+
+window.logoutAdmin = async function() {
+await signOut(auth);
+document.getElementById('adminLoginBtn').innerHTML = '<i class="fas fa-user-shield"></i> Admin Login';
+showSection('home');
+};
+
+window.switchAdminTab = function(tabId) {
+['ordersTab', 'productsTab', 'chatsTab', 'adminsTab'].forEach(t => {
+document.getElementById(t).style.display = (t === tabId) ? 'block' : 'none';
+});
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+event.target.classList.add('active');
+};
+
+// Admin: Add / Edit / Sold Out Products
+window.addProduct = async function() {
+const name = document.getElementById('pName').value.trim();
+const category = document.getElementById('pCat').value;
+const price = parseFloat(document.getElementById('pPrice').value);
+const quantity = parseInt(document.getElementById('pQty').value);
+const image = document.getElementById('pImg').value.trim();
+
+if (!name || isNaN(price) || isNaN(quantity)) {
+alert("সব তথ্য সঠিকভাবে দিন!");
+return;
+}
+
+await addDoc(collection(db, "products"), {
+name, category, price, quantity, image,
+soldOut: quantity <= 0
+});
+
+document.getElementById('pName').value = '';
+document.getElementById('pPrice').value = '';
+document.getElementById('pQty').value = '';
+document.getElementById('pImg').value = '';
+alert("প্রোডাক্ট সফলভাবে যোগ হয়েছে!");
+};
+
+function renderAdminProducts() {
+const tbody = document.getElementById('adminProductsTable');
+tbody.innerHTML = '';
+allProducts.forEach(p => {
+tbody.innerHTML += &lt;tr&gt; &lt;td&gt;${p.name}</td>
+<td>{p.price}</td>
+<td>{p.soldOut ? '<span style="color:red;font-weight:bold;">Sold Out</span>' : '<span style="color:green;">In Stock</span>'}</td>
+<td>
+<button class="btn-sm" style="background:#F59E0B;" onclick="toggleSoldOut('{p.soldOut})">Sold Out টগল</button>
+<button class="btn-sm" style="background:#088395;" onclick="updateQty('latex
+{p.id}')"&gt;স্টক আপডেট&lt;/button&gt; &lt;button class="btn-sm" style="background:#EF4444;" onclick="deleteProduct('
+
+{p.id}')">ডিলিট</button>
+</td>
+</tr>
+`;
+});
+}
+
+window.toggleSoldOut = async function(id, currentStatus) {
+await updateDoc(doc(db, "products", id), { soldOut: !currentStatus });
+};
+
+window.updateQty = async function(id) {
+const newQty = prompt("নতুন স্টক পরিমাণ (Quantity) লিখুন:");
+if (newQty !== null && !isNaN(newQty)) {
+const q = parseInt(newQty);
+await updateDoc(doc(db, "products", id), { quantity: q, soldOut: q <= 0 });
+}
+};
+
+window.deleteProduct = async function(id) {
+if (confirm("আপনি কি নিশ্চিত এই প্রোডাক্টটি ডিলিট করতে চান?")) {
+await deleteDoc(doc(db, "products", id));
+}
+};
+
+// Admin: Load Orders
+function loadOrders() {
+onSnapshot(collection(db, "orders"), (snapshot) => {
+const tbody = document.getElementById('adminOrdersTable');
+tbody.innerHTML = '';
+snapshot.forEach(d => {
+const o = d.data();
+tbody.innerHTML += &lt;tr&gt; &lt;td&gt;${o.date}</td>
+<td><strong>${o.customerName}&lt;/strong&gt;&lt;br&gt;${o.phone}</td>
+<td>${o.address}&lt;/td&gt; &lt;td&gt;${o.productName} (${o.quantity} টি)&lt;/td&gt; &lt;td&gt;&lt;strong&gt;৳${o.totalPrice}</strong></td>
+<td><button class="btn-sm" style="background:#EF4444;" onclick="deleteOrder('${d.id}')"&gt;মুছে ফেলুন&lt;/button&gt;&lt;/td&gt; &lt;/tr&gt;;
+});
+});
+}
+
+window.deleteOrder = async function(id) {
+if(confirm("অর্ডার রেকর্ডটি মুছে ফেলবেন?")) {
+await deleteDoc(doc(db, "orders", id));
+}
+};
+
+// Super Admin: Manage Admins
+window.addNewAdmin = async function() {
+const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+if (!email) return;
+await setDoc(doc(db, "admins", email), { role: 'admin', addedAt: Date.now() });
+document.getElementById('newAdminEmail').value = '';
+alert("নতুন এডমিন যোগ করা হয়েছে!");
+loadAdminsList();
+};
+
+async function loadAdminsList() {
+const snap = await getDocs(collection(db, "admins"));
+const tbody = document.getElementById('adminListTable');
+tbody.innerHTML = <tr&gt;&lt;td&gt;&lt;strong&gt;${SUPER_ADMIN_EMAIL} (Super Admin)</strong></td><td>স্থায়ী</td></tr>; snap.forEach(d =&gt; { tbody.innerHTML +=
+<tr>
+<td>${d.id}&lt;/td&gt; &lt;td&gt;&lt;button class="btn-sm" style="background:#EF4444;" onclick="removeAdmin('${d.id}')"&gt;রিমুভ&lt;/button&gt;&lt;/td&gt; &lt;/tr&gt;;
+});
+}
+
+window.removeAdmin = async function(email) {
+if (confirm(email + " কে এডমিন থেকে বাদ দেবেন?")) {
+await deleteDoc(doc(db, "admins", email));
+loadAdminsList();
+}
+};
+</script>
+</body>
+</html>
